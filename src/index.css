@@ -1,0 +1,132 @@
+@import 'tailwindcss';
+
+/* ───────────────────────── Steakz Design Tokens ───────────────────────── */
+@theme {
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Charcoal (surfaces, sidebars, text) */
+  --color-char-950: #0c0a09;
+  --color-char-900: #1c1917;
+  --color-char-800: #292524;
+  --color-char-700: #44403c;
+  --color-char-600: #57534e;
+  --color-char-500: #78716c;
+
+  /* Steak red (primary / brand / CTA) */
+  --color-steak-800: #7f1d1d;
+  --color-steak-700: #991b1b;
+  --color-steak-600: #b91c1c;
+  --color-steak-500: #dc2626;
+  --color-steak-400: #ef4444;
+
+  /* Warm gold (accent) */
+  --color-gold-700: #854d0e;
+  --color-gold-600: #a16207;
+  --color-gold-500: #ca8a04;
+  --color-gold-400: #eab308;
+  --color-gold-300: #fde047;
+
+  /* Cream (light backgrounds) */
+  --color-cream-50: #faf7f2;
+  --color-cream-100: #f5efe6;
+  --color-cream-200: #ece3d6;
+
+  /* Status */
+  --color-fresh-600: #15803d;
+  --color-fresh-500: #22c55e;
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background-color: var(--color-cream-50);
+    color: var(--color-char-900);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: var(--color-steak-600);
+    color: #fff;
+  }
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-cream-100);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-char-700);
+    border-radius: 99px;
+    border: 3px solid var(--color-cream-100);
+  }
+}
+
+/* ───────────────────────── Utilities ───────────────────────── */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Animated gold gradient text */
+.text-gradient-gold {
+  background: linear-gradient(120deg, #fde047, #ca8a04, #eab308, #fff7d6);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 6s linear infinite;
+}
+
+/* ───────────────────────── Components ───────────────────────── */
+@layer components {
+  .input {
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid color-mix(in srgb, var(--color-char-900) 15%, transparent);
+    background: #fff;
+    padding: 0.75rem 1rem;
+    color: var(--color-char-900);
+    outline: none;
+    transition: all 0.15s ease;
+  }
+  .input::placeholder {
+    color: var(--color-char-500);
+  }
+  .input:focus {
+    border-color: var(--color-steak-500);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-steak-500) 18%, transparent);
+  }
+}
+
+/* ───────────────────────── Keyframes ───────────────────────── */
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) rotate(var(--rot, 0deg)); }
+  50% { transform: translateY(-22px) rotate(calc(var(--rot, 0deg) + 6deg)); }
+}
+.animate-floaty {
+  animation: floaty 7s ease-in-out infinite;
+}
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  45% { opacity: 0.82; }
+  55% { opacity: 0.93; }
+}
+.animate-flicker {
+  animation: flicker 3.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-floaty, .animate-flicker, .text-gradient-gold { animation: none; }
+}
