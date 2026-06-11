@@ -2,7 +2,8 @@ import axios from 'axios';
 
 export const TOKEN_KEY = 'steakz_token';
 
-export const api = axios.create({ baseURL: '/api/v1' });
+// VITE_API_URL points at the backend (local: .env.local; production: Vercel env var).
+export const api = axios.create({ baseURL: `${import.meta.env.VITE_API_URL ?? ''}/api/v1` });
 
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem(TOKEN_KEY);

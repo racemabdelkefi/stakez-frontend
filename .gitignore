@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Environment (VITE_ vars are set in the Vercel dashboard for production)
+.env
+.env.production
